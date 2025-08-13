@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The College of Winterhold</title>
+    <!-- Favicon using a Data URI to work in this environment -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTEyIDJMMiAyMkgxOVYyTDEyIDJaIiBzdHJva2U9IiM0YjgwYzEiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBmaWxsPSJub25lIi8+PHBhdGggZD0iTTEyIDdMNyAxN0gxN2wtNS0xMFoiIHN0cm9rZT0iIzRiODBjMSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZmlsbD0iIzRiODBjMSIvPjwvc3ZnPg==">
+    <!-- Font Imports -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Aladin&family=IM+Fell+English+SC&family=MedievalSharp&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+    
+    <!-- CSS Styling -->
+    <style>
+        /* General Styles */
+        body {
+            margin: 0;
+            background-color: #0d1a26; /* Dark background for depth */
+            color: #f0f0f0; /* Light text for contrast */
+            font-family: 'IM Fell English', serif;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Snow effect styles */
+        .snow-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: -1;
+        }
+
+        .snowflake {
+            position: absolute;
+            background: #fff;
+            border-radius: 50%;
+            opacity: 0;
+            animation: snowfall linear infinite;
+        }
+
+        @keyframes snowfall {
+            0% {
+                transform: translateY(-100vh);
+                opacity: 0;
+            }
+            20% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh);
+                opacity: 1;
+            }
+        }
+
+        /* Header Styles */
+        .header {
+            background-color: #f0f0f0; /* Snow white */
+            color: #4b8cc1; /* Ice blue text */
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+        }
+        .header h1 {
+            font-family: 'IM Fell English SC', serif;
+            font-size: 24px;
+            margin: 0;
+            display: flex;
+            align-items: center;
+        }
+        .header .logo {
+            width: 40px;
+            height: 40px;
+            margin-right: 15px;
+            fill: #4b8cc1;
+        }
+        .header .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+        .header .nav-links a {
+            text-decoration: none;
+            color: #4b8cc1;
+            font-family: 'MedievalSharp', cursive;
+            font-size: 18px;
+            transition: color 0.3s;
+        }
+        .header .nav-links a:hover {
+            color: #0d1a26;
+        }
+
+        /* Main Content Container */
+        .content {
+            flex-grow: 1;
+            padding: 40px;
+            background-color: rgba(75, 140, 193, 0.2); /* Icy blue background with transparency */
+            border-radius: 10px;
+            margin: 20px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .content h1 {
+            font-family: 'UnifrakturMaguntia', cursive;
+            font-size: 4rem;
+            color: #ffd700; /* Gold */
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .content .description {
+            font-family: 'MedievalSharp', cursive;
+            font-size: 1.5rem;
+            color: #929a9e; /* Iron grey */
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
+            text-align: center;
+            line-height: 1.6;
+            margin-bottom: 40px;
+            max-width: 800px;
+        }
+
+        /* Academics Page Styles */
+        .academics-content {
+            width: 100%;
+            max-width: 900px;
+            font-family: 'IM Fell English', serif;
+            color: #f0f0f0;
+        }
+        .academics-content h2 {
+            font-family: 'MedievalSharp', cursive;
+            color: #ffd700;
+            font-size: 2.5rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
+            margin-bottom: 20px;
+        }
+        .academics-content > ul {
+            list-style-type: none;
+            padding-left: 0;
+            display: grid;
+            gap: 20px;
+        }
+        .academics-content > ul > li {
+            position: relative;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 10px;
+            padding: 20px;
+            padding-right: 100px; /* Make space for the icon */
+            border-bottom: none;
+            display: flex;
+            flex-direction: column;
+        }
+        .school-title {
+            font-family: 'Aladin', cursive;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+        .academics-content ul ul {
+            list-style-type: disc;
+            padding-left: 40px;
+            margin-top: 10px;
+        }
+        .academics-content ul a {
+            color: #f0f0f0;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .academics-content ul a:hover {
+            color: #ffd700;
+        }
+
+        /* Image Icons in Academics */
+        .school-icon {
+            position: absolute;
+            top: 50%;
+            right: 20px;
+            transform: translateY(-50%);
+            width: 64px; /* Scaled up image size */
+            height: 64px;
+        }
+        
+        /* Admission Form Styles */
+        .admission-form {
+            width: 100%;
+            max-width: 600px;
+            font-family: 'IM Fell English', serif;
+            color: #f0f0f0;
+        }
+        .admission-form h2 {
+            font-family: 'MedievalSharp', cursive;
+            color: #ffd700;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .admission-form form {
+            display: grid;
+            gap: 20px;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+        }
+        .admission-form label {
+            font-family: 'Aladin', cursive;
+            font-size: 1.2rem;
+            display: block;
+            margin-bottom: 5px;
+        }
+        .admission-form input[type="text"], .admission-form select, .admission-form textarea {
+            width: 100%;
+            padding: 10px;
+            font-family: 'IM Fell English', serif;
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 5px;
+            color: #f0f0f0;
+            box-sizing: border-box;
+        }
+        .admission-form textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        .admission-form .radio-group, .admission-form .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .admission-form .radio-group label, .admission-form .checkbox-group label {
+            display: inline-flex;
+            align-items: center;
+            font-family: 'IM Fell English', serif;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+        .admission-form input[type="submit"] {
+            font-family: 'MedievalSharp', cursive;
+            font-size: 1.5rem;
+            background: #ffd700;
+            color: #0d1a26;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.4);
+        }
+        .admission-form input[type="submit"]:hover {
+            background: #ffec8b;
+        }
+        /* New CSS for dropdown menu text color */
+        .admission-form select {
+            color: #333;
+        }
+        .admission-form option {
+            color: #333;
+        }
+
+        /* Gallery Styles */
+        .gallery-content {
+            width: 100%;
+            max-width: 1200px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+        .gallery-content h2 {
+            width: 100%;
+            text-align: center;
+            font-family: 'MedievalSharp', cursive;
+            color: #ffd700;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        .gallery-item {
+            width: 100%;
+            max-width: 350px;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+        .gallery-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        .gallery-item p {
+            font-family: 'IM Fell English', serif;
+            padding: 15px;
+            margin: 0;
+            text-align: center;
+            color: #f0f0f0;
+        }
+
+        /* Modal Styles */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+            transition: transform 0.3s;
+        }
+        .modal-content img {
+            width: auto;
+            max-height: 100%;
+            display: block;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
+        }
+        .course-content b {
+            font-size: 1.2rem;
+            font-weight: normal; /* Override default bold to keep font family consistent */
+        }
+        .instructor-container {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .instructor-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #ffd700;
+        }
+
+        /* Footer Styles */
+        .footer {
+            background-color: #1a2a38;
+            color: #929a9e;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+        .footer h3 {
+            font-family: 'MedievalSharp', cursive;
+            color: #ffd700;
+            margin-bottom: 10px;
+        }
+        .footer p, .footer span {
+            font-family: 'IM Fell English', serif;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HTML Structure -->
+    <div class="snow-container"></div>
+
+    <div class="header">
+        <h1>
+            <img src="Gallery/college-logo.png" alt="College of Winterhold Logo" class="logo">
+            Welcome to the College Of Winterhold
+        </h1>
+        <div class="nav-links">
+            <a href="#" onclick="showPage('home')">Home</a>
+            <a href="#" onclick="showPage('academics')">Academics</a>
+            <a href="#" onclick="showPage('admission')">Admission</a>
+            <a href="#" onclick="showPage('gallery')">Gallery</a>
+        </div>
+    </div>
+
+    <div class="content" id="main-content"></div>
+
+    <!-- Footer Section -->
+    <footer class="footer">
+        <h3>Contact & Visit</h3>
+        <p>The College of Winterhold<br>Winterhold, Skyrim</p>
+        <p>"Knowledge is power. Study it well."</p>
+        <span>© 4E 201 The College of Winterhold. All rights reserved.</span>
+    </footer>
+
+    <!-- Image Modal -->
+    <div id="image-modal" class="modal" onclick="closeModal()">
+        <div class="modal-content">
+            <img id="modal-image" src="" alt="">
+        </div>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // --- Page Content Data ---
+        // A single object containing all website page content.
+        const pages = {
+            home: `
+                <h1>The College of Winterhold</h1>
+                <p class="description">"Magic is a true power, not something to be shunned by commoners or treated as an amusing diversion by politicians. It shapes worlds, creates and destroys life... It deserves proper respect and study. The College Of Winterhold is a place where we can focus on that, without the pressures of the world weighing down on us."</p>
+            `,
+            academics: `
+                <div class="academics-content">
+                    <h2>Schools of Magic</h2>
+                    <ul>
+                        <li>
+                            <span class="school-title">Destruction</span>
+                            <ul>
+                                <li><a href="#" onclick="showPage('destruction-frost')">Frost Spells</a></li>
+                                <li><a href="#" onclick="showPage('destruction-fire')">Fire Spells</a></li>
+                                <li><a href="#" onclick="showPage('destruction-shock')">Shock Spells</a></li>
+                                <li><a href="#" onclick="showPage('destruction-runes')">Rune Casting</a></li>
+                            </ul>
+                            <img src="Gallery/destruction-icon.jpg" alt="Destruction School Icon" class="school-icon">
+                        </li>
+                        <li>
+                            <span class="school-title">Alteration</span>
+                            <ul>
+                                <li><a href="#" onclick="showPage('alteration-flesh')">Flesh Spells</a></li>
+                                <li><a href="#" onclick="showPage('alteration-paralysis')">Paralysis</a></li>
+                                <li><a href="#" onclick="showPage('alteration-detect')">Detect Life/Dead</a></li>
+                                <li><a href="#" onclick="showPage('alteration-tele')">Telekinesis</a></li>
+                            </ul>
+                            <img src="Gallery/alteration-icon.jpg" alt="Alteration School Icon" class="school-icon">
+                        </li>
+                        <li>
+                            <span class="school-title">Illusion</span>
+                            <ul>
+                                <li><a href="#" onclick="showPage('illusion-frenzy')">Frenzy</a></li>
+                                <li><a href="#" onclick="showPage('illusion-invisibility')">Invisibility</a></li>
+                                <li><a href="#" onclick="showPage('illusion-calm')">Calm</a></li>
+                                <li><a href="#" onclick="showPage('illusion-fear')">Fear</a></li>
+                            </ul>
+                            <img src="Gallery/illusion-icon.jpg" alt="Illusion School Icon" class="school-icon">
+                        </li>
+                        <li>
+                            <span class="school-title">Conjuration</span>
+                            <ul>
+                                <li><a href="#" onclick="showPage('conjuration-bound')">Bound Weapons</a></li>
+                                <li><a href="#" onclick="showPage('conjuration-soultrap')">Soul Trapping</a></li>
+                                <li><a href="#" onclick="showPage('conjuration-atronachs')">Atronach Summoning</a></li>
+                                <li><a href="#" onclick="showPage('conjuration-undead')">Undead Reanimation</a></li>
+                            </ul>
+                            <img src="Gallery/conjuration-icon.jpg" alt="Conjuration School Icon" class="school-icon">
+                        </li>
+                        <li>
+                            <span class="school-title">Restoration</span>
+                            <ul>
+                                <li><a href="#" onclick="showPage('restoration-healing')">Healing Spells</a></li>
+                                <li><a href="#" onclick="showPage('restoration-wards')">Wards</a></li>
+                            </ul>
+                            <img src="Gallery/restoration-icon.jpg" alt="Restoration School Icon" class="school-icon">
+                        </li>
+                    </ul>
+                </div>
+            `,
+            admission: `
+                <div class="admission-form">
+                    <h2>Application for Enrollment</h2>
+                    <form onsubmit="return handleAdmission(event)">
+                        <label for="name">Full Name:</label>
+                        <input type="text" id="name" name="name" required>
+                        
+                        <label for="race">Race:</label>
+                        <select id="race" name="race" required>
+                            <option value="">Select a Race...</option>
+                            <option value="nord">Nord</option>
+                            <option value="imperial">Imperial</option>
+                            <option value="dunmer">Dunmer (Dark Elf)</option>
+                            <option value="altmer">Altmer (High Elf)</option>
+                            <option value="bosmer">Bosmer (Wood Elf)</option>
+                            <option value="khajiit">Khajiit</option>
+                            <option value="argonian">Argonian</option>
+                            <option value="orc">Orc</option>
+                            <option value="breton">Breton</option>
+                        </select>
+                        
+                        <label>Primary School of Interest:</label>
+                        <div class="radio-group">
+                            <input type="radio" id="destruction" name="school" value="destruction" required>
+                            <label for="destruction">Destruction</label>
+                            <input type="radio" id="alteration" name="school" value="alteration">
+                            <label for="alteration">Alteration</label>
+                            <input type="radio" id="illusion" name="school" value="illusion">
+                            <label for="illusion">Illusion</label>
+                            <input type="radio" id="conjuration" name="school" value="conjuration">
+                            <label for="conjuration">Conjuration</label>
+                            <input type="radio" id="restoration" name="school" value="restoration">
+                            <label for="restoration">Restoration</label>
+                        </div>
+
+                        <label for="intent">Letter of Intent (Why do you seek entry?)</label>
+                        <textarea id="intent" name="intent" required></textarea>
+
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="risks" name="risks" required>
+                            <label for="risks">I acknowledge and accept the risks associated with the study and practice of magic.</label>
+                        </div>
+                        
+                        <input type="submit" value="Submit Application">
+                    </form>
+                </div>
+            `,
+            gallery: `
+                <div class="gallery-content">
+                    <h2>The College of Winterhold Gallery</h2>
+                    <div class="gallery-item" onclick="openModal('Gallery/college-exterior.jpg')">
+                        <img src="Gallery/college-exterior.jpg" alt="College Exterior">
+                        <p>A view of the College perched on its icy cliffs.</p>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('Gallery/hall-of-elements.png')">
+                        <img src="Gallery/hall-of-elements.png" alt="Hall of the Elements">
+                        <p>The majestic Hall of the Elements, where most classes are held.</p>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('Gallery/arcanaeum.jpg')">
+                        <img src="Gallery/arcanaeum.jpg" alt="The Arcanaeum">
+                        <p>The Arcanaeum, the college's vast library of arcane knowledge.</p>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('Gallery/student-practice.png')">
+                        <img src="Gallery/student-practice.png" alt="Students Practicing">
+                        <p>Student honing their magical skills.</p>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('Gallery/archmages-quarters.jpg')">
+                        <img src="Gallery/archmages-quarters.jpg" alt="Arch-Mage's Quarters">
+                        <p>A glimpse into the Arch-Mage's quarters.</p>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('Gallery/courtyard-view.jpg')">
+                        <img src="Gallery/courtyard-view.jpg" alt="Courtyard View">
+                        <p>A view of the courtyard, surrounded by the college towers.</p>
+                    </div>
+                </div>
+            `,
+            'destruction-frost': `
+                <div class="course-content">
+                    <h2>Frost Spells</h2>
+                    <p>The study of Frost Spells is a core discipline of Destruction magic, focusing on harnessing the cold of the North to slow, freeze, and damage your foes. Mastery of this school is essential for any mage seeking to control the battlefield.</p>
+                    <h3>Instructors</h3>
+                    <div class="instructor-container">
+                        <img src="Gallery/faralda.jpg" alt="Faralda" class="instructor-image">
+                        <div>
+                            <li><b>Faralda</b>: Master of Destruction, renowned for her fiery temperament and powerful spells.</li>
+                            <p>Faralda is a powerful Altmer mage who guards the entrance to the College, testing all who wish to enter. She specializes in Destruction magic and is one of the most formidable instructors.</p>
+                        </div>
+                    </div>
+                    <div class="instructor-container">
+                        <img src="Gallery/tolfdir.jpg" alt="Tolfdir" class="instructor-image">
+                        <div>
+                            <li><b>Tolfdir</b>: Master of Alteration, who occasionally assists in the practical application of Frost Spells for defensive purposes.</li>
+                            <p>Tolfdir is an elderly Nord mage who is the Master of Alteration. Despite his age, he is a gifted teacher and a mentor to new students, focusing on the safety and theory of magic.</p>
+                        </div>
+                    </div>
+                    <h3>Timetable</h3>
+                    <ul>
+                        <li><b>Novice Frost Spells</b>: Mon, Wed, Fri (1st hour) in the Hall of the Elements.</li>
+                        <li><b>Advanced Ice Formations</b>: Tue, Thu (3rd hour) in the Hall of the Elements.</li>
+                    </ul>
+                </div>
+            `,
+            'destruction-fire': `
+                <div class="course-content">
+                    <h2>Fire Spells</h2>
+                    <p>Fire Spells are the most common form of offensive magic, allowing mages to conjure flames to burn, melt, and incinerate their targets. While easy to learn, true mastery of fire requires an understanding of its volatile and unpredictable nature.</p>
+                    <h3>Instructors</h3>
+                    <div class="instructor-container">
+                        <img src="Gallery/faralda.jpg" alt="Faralda" class="instructor-image">
+                        <div>
+                            <li><b>Faralda</b>: Master of Destruction, with an extensive knowledge of fire's most destructive applications.</li>
+                            <p>Faralda is a powerful Altmer mage who guards the entrance to the College, testing all who wish to enter. She specializes in Destruction magic and is one of the most formidable instructors.</p>
+                        </div>
+                    </div>
+                    <div class="instructor-container">
+                        <img src="Gallery/j-zargo.png" alt="J'zargo" class="instructor-image">
+                        <div>
+                            <li><b>J'zargo</b>: Student of the College, known for his experimental and sometimes dangerous fire scrolls.</li>
+                            <p>J'zargo is an ambitious and confident Khajiit student. While not an official instructor, he is known for his magical experiments and often assists in classes with his unique scrolls.</p>
+                        </div>
+                    </div>
+                    <h3>Timetable</h3>
+                    <ul>
+                        <li><b>Introductory Pyromancy</b>: Tue, Thu (2nd hour) in the Hall of the Elements.</li>
+                        <li><b>Advanced Fireball Conjuration</b>: Fri, Sat (4th hour) in the Hall of the Elements.</li>
+                    </ul>
+                </div>
+            `,
+            'destruction-shock': `
+                <div class="course-content">
+                    <h2>Shock Spells</h2>
+                    <p>The school of Shock Spells deals with the raw power of lightning and electricity. It is a precise and devastating form of magic that bypasses conventional defenses and drains your enemies' magical reserves, making it invaluable against other mages.</p>
+                    <h3>Instructors</h3>
+                    <div class="instructor-container">
+                        <img src="Gallery/faralda.jpg" alt="Faralda" class="instructor-image">
+                        <div>
+                            <li><b>Faralda</b>: Teaches the core principles and safety measures for handling lightning magic.</li>
+                            <p>Faralda is a powerful Altmer mage who guards the entrance to the College, testing all who wish to enter. She specializes in Destruction magic and is one of the most formidable instructors.</p>
+                        </div>
+                    </div>
+                    <div class="instructor-container">
+                        <img src="Gallery/urza.png" alt="Urza" class="instructor-image">
+                        <div>
+                            <li><b>Urza</b>: A visiting scholar from Cyrodiil, specializing in the study of Storm Atronachs.</li>
+                            <p>Urza is a mysterious visiting scholar from the Imperial City. She is an expert on elemental daedra and teaches advanced courses on summoning and controlling them.</p>
+                        </div>
+                    </div>
+                    <h3>Timetable</h3>
+                    <ul>
+                        <li><b>Electrocution for Beginners</b>: Wed, Fri (3rd hour) in the Hall of the Elements.</li>
+                        <li><b>Chains of Lightning</b>: Mon, Sat (2nd hour) in the Hall of the Elements.</li>
+                    </ul>
+                </div>
+            `,
+            'destruction-runes': `
+                <div class="course-content">
+                    <h2>Rune Casting</h2>
+                    <p>Rune Casting is a specialized form of Destruction magic, allowing a mage to place a magical trap that detonates when an enemy comes near. These runes can be fire, frost, or shock, offering a tactical advantage in both combat and defense.</p>
+                    <h3>Instructors</h3>
+                    <div class="instructor-container">
+                        <img src="Gallery/faralda.jpg" alt="Faralda" class="instructor-image">
+                        <div>
+                            <li><b>Faralda</b>: Leads the practical sessions on setting and detonating various runes.</li>
+                            <p>Faralda is a powerful Altmer mage who guards the entrance to the College, testing all who wish to enter. She specializes in Destruction magic and is one of the most formidable instructors.</p>
+                        </div>
+                    </div>
+                    <div class="instructor-container">
+                        <img src="Gallery/sergius-turrianus.jpeg" alt="Sergius Turrianus" class="instructor-image">
+                        <div>
+                            <li><b>Sergius Turrianus</b>: The college's enchanter, who teaches how runes can be integrated into magical items.</li>
+                            <p>Sergius Turrianus is the College's master enchanter, known for his expertise in applying magical properties to equipment and weapons. He is a member of the Imperial Legion and provides enchanting services to the College.</p>
+                        </div>
+                    </div>
+                    <h3>Timetable</h3>
+                    <ul>
+                        <li><b>Basic Rune Placement</b>: Wed, Fri (5th hour) in the courtyard.</li>
+                        <li><b>Advanced Rune Trapping</b>: Tue, Thu (1st hour) in the Hall of the Elements.</li>
+                    </ul>
+                </div>
+            `,
+            'alteration-flesh': `
+                <div class="course-content">
+                    <h2>Flesh Spells</h2>
+                    <p>Flesh spells are a fundamental part of Alteration, allowing mages to conjure a magical armor around their bodies. These spells increase the caster's defense, offering protection without the need for heavy, cumbersome armor.</p>
+                    <h3>Instructors</h3>
+                    <div class="instructor-container">
+                        <img src="Gallery/tolfdir.jpg" alt="Tolfdir" class="instructor-image">
+                        <div>
+                            <li><b>Tolfdir</b>: Master of Alteration and the oldest mage at the college, he is an expert on these spells.</li>
+                            <p>Tolfdir is an elderly Nord mage who is the Master of Alteration. Despite his age, he is a gifted teacher and a mentor to new students, focusing on the safety and theory of magic.</p>
+                        </div>
+                    </div>
+                    <div class="instructor-container">
+                        <img src="Gallery/brelyna-maryon.jpeg" alt="Brelyna Maryon" class="instructor-image">
+                        <div>
+                            <li><b>Brelyna Maryon</b>: A student who helps teach the practical application of Flesh spells in duels.</li>
+                            <p>Brelyna Maryon is a determined and skilled Dunmer student. She is a dedicated apprentice who assists in classes and is known for her mastery of Alteration spells.</p>
+                        </div>
+                    </div>
+                    <h3>Timetable</h3>
+                    <ul>
+                        <li><b>Stoneflesh & Oakflesh</b>: Mon, Wed, Fri (2nd hour) in the Hall of the Elements.</li>
+                        <li><b>Ebonyflesh & Dragonhide</b>: Tue, Thu (1st hour) in the Hall of the Elements.</li>
+                    </ul>
+                </div>
+            `,
+            'alteration-paralysis': `
+                <div class="course-content">
+                    <h2>Paralysis</h2>
+                    <p>The ability to paralyze an opponent is a potent Alteration spell, rendering a foe immobile for a short period. This spell is invaluable for both a solo mage and a group, allowing for a strategic advantage against a superior opponent.</p>
+                    <h3>Instructors</h3>
+                    <div class="instructor-container">
+                        <img src="Gallery/tolfdir.jpg" alt="Tolfdir" class="instructor-image">
+                        <div>
+                            <li><b>Tolfdir</b>: Guides students on the ethical and practical uses of paralysis magic.</li>
+                            <p>Tolfdir is an elderly Nord mage who is the Master of Alteration. Despite his age, he is a gifted teacher and a mentor to new students, focusing on the safety and theory of magic.</p>
+                        </div>
+                    </div>
+                    <div class="instructor-container">
+                        <img src="Gallery/drevis-neloren.png" alt="Drevis Neloren" class="instructor-image">
+                        <div>
+                            <li><b>Drevis Neloren</b>: The Master of Illusion, who helps students understand how paralysis can be used in conjunction with illusionary spells.</li>
+                            <p>Drevis Neloren is a Dunmer mage who is the Master of Illusion. He is a reclusive and introverted instructor, known for his unique understanding of the human mind and its vulnerabilities.</p>
+                        </div>
+                    </div>
+                    <h3>Timetable</h3>
+                    <ul>
+                        <li><b>Basic Paralysis</b>: Mon, Wed (4th hour) in the Hall of the Elements.</li>
+                        <li><b>Mass Paralysis</b>: Fri (5th hour) in the Hall of the Elements.</li>
+                    </ul>
+                </div>
+            `,
+            'alteration-detect': `
+                <div class="course-content">
+                    <h2>Detect Life/Dead</h2>
+                    <p>Detect Life and Detect Dead are powerful Alteration spells that allow the caster to sense living beings or undead through walls and obstacles. This is a crucial skill for dungeon delving and identifying hidden threats.</p>
+                    <h3>Instructors</h3>
+                    <div class="instructor-container">
+                        <img src="Gallery/tolfdir.jpg" alt="Tolfdir" class="instructor-image">
+                        <div>
+                            <li><b>Tolfdir</b>: Teaches the theory and practical use of these detection spells, emphasizing their strategic value.</li>
+                            <p>Tolfdir is an elderly Nord mage who is the Master of Alteration. Despite his age, he is a gifted teacher and a mentor to new students, focusing on the safety and theory of magic.</p>
+                        </div>
+                    </div>
+                    <div class="instructor-container">
+                        <img src="Gallery/phinis-gestor.jpg" alt="Phinis Gestor" class="instructor-image">
+                        <div>
+                            <li><b>Phinis Gestor</b>: The Master of Conjuration, who explains how to differentiate between the living and the reanimated.</li>
+                            <p>Phinis Gestor is the Altmer Master of Conjuration. He is a pragmatic and knowledgeable instructor who focuses on the practical application of summoning spells.</p>
+                        </div>
+                    </div>
+                    <h3>Timetable</h3>
+                    <ul>
+                        <li><b>Basic Detection</b>: Tue, Thu (2nd hour) in the Hall of the Elements.</li>
+                        <li><b>Master Detection</b>: Mon, Wed (5th hour) in the Hall of the Elements.</li>
+                    </ul>
+                </div>
+            `,
+            'alteration-tele': `
+                <div class="course-content">
+                    <h2>Telekinesis</h2>
+                    <p>Telekinesis is a spell that allows a mage to manipulate objects from a distance with their mind. While seemingly a parlor trick, a master of telekinesis can use it to retrieve items from afar or even hurl objects at their enemies.</p>
+                    <h3>Instructors</h3>
+                    <div class="instructor-container">
+                        <img src="Gallery/tolfdir.jpg" alt="Tolfdir" class="instructor-image">
+                        <div>
+                            <li><b>Tolfdir</b>: The foremost expert on the physical manipulation of the world through magic.</li>
+                            <p>Tolfdir is an elderly Nord mage who is the Master of Alteration. Despite his age, he is a gifted teacher and a mentor to new students, focusing on the safety and theory of magic.</p>
+                        </div>
+                    </div>
+                    <div class="instructor-container">
+                        <img src="Gallery/colette-marence.jpg" alt="Colette Marence" class="instructor-image">
+                        <div>
+                            <li><b>Colette Marence</b>: The Master of Restoration, who teaches the spell's use for surgical precision.</li>
+                            <p>Colette Marence is a Breton mage who is the Master of Restoration. She is a compassionate and dedicated instructor, often frustrated by the lack of respect for her school of magic.</p>
+                        </div>
+                    </div>
+                    <h3>Timetable</h3>
+                    <ul>
+                        <li><b>Novice Telekinesis</b>: Wed, Fri (4th hour) in the courtyard.</li>
+                        <li><b>Advanced Force Manipulation</b>: Mon, Thu (3rd hour) in the Hall of the Elements.</li>
+                    </ul>
+                </div>
+            `,
+            'illusion-frenzy': `
+                <div class="course-content">
+                    <h2>Frenzy</h2>
+                    <p>The art of Frenzy spells lies in manipulating a target's mind to make them attack anyone nearby. This powerful Illusion magic can turn a group of enemies against each other, allowing the mage to escape or observe from a safe distance.</p>
+                    <h3>Instructors</h3>
+                    <div class="instructor-container">
+                        <img src="Gallery/drevis-neloren.png" alt="Drevis Neloren" class="instructor-image">
+                        <div>
+                            <li><b>Drevis Neloren</b>: The Master of Illusion, whose mind is as twisted as the spells he teaches.</li>
+                            <p>Drevis Neloren is a Dunmer mage who is the Master of Illusion. He is a reclusive and introverted instructor, known for his unique understanding of the human mind and its vulnerabilities.</p>
+                        </div>
+                    </div>
+                    <div class="instructor-container">
+                        <img src="Gallery/onmund.jpg" alt="Onmund" class="instructor-image">
+                        <div>
+                            <li><b>Onmund</b>: A student who assists in teaching the ethical considerations of using this powerful magic.</li>
+                            <p>Onmund is a young Nord mage who is a student at the College. He is a serious and studious apprentice, often assisting instructors with their lessons and experiments.</p>
+                        </div>
+                    </div>
+                    <h3>Timetable</h3>
+                    <ul>
+                        <li><b>Frenzy for Novices</b>: Tue, Thu, Sat (1st hour) in the Hall of Attainment.</li>
+                        <li><b>Mass Hysteria</b>: Mon, Fri (3rd hour) in the Hall of Attainment.</li>
+                    </ul>
+                </div>
+            `,
+            'illusion-invisibility': `
+                <div class="course-content">
+                    <h2>Invisibility</h2>
+                    <p>Invisibility is the pinnacle of Illusion magic, allowing a mage to become completely unseen. This spell is invaluable for stealth, reconnaissance, and escaping dangerous situations, as a true master can remain unseen for extended periods.</p>
+                    <h3>Instructors</h3>
+                    <div class="instructor-container">
+                        <img src="Gallery/drevis-neloren.png" alt="Drevis Neloren" class="instructor-image">
+                        <div>
+                            <li><b>Drevis Neloren</b>: Guides students through the delicate balance of becoming unseen without disrupting the physical world.</li>
+                            <p>Drevis Neloren is a Dunmer mage who is the Master of Illusion. He is a reclusive and introverted instructor, known for his unique understanding of the human mind and its vulnerabilities.</p>
+                        </div>
+                    </div>
+                    <div class="instructor-container">
+                        <img src="Gallery/enthir.jpg" alt="Enthir" class="instructor-image">
+                        <div>
+                            <li><b>Enthir</b>: A mysterious figure who offers insight into the practical use of invisibility for... "acquisitions."</li>
+                            <p>Enthir is a mysterious Altmer mage who resides in the College. He is known for his connections and his willingness to acquire rare and exotic items for a price.</p>
+                        </div>
+                    </div>
+                    <h3>Timetable</h3>
+                    <ul>
+                        <li><b>Basic Invisibility</b>: Mon, Wed (2nd hour) in the Hall of Attainment.</li>
+                        <li><b>Improved Vanishing</b>: Thu, Sat (4th hour) in the Hall of Attainment.</li>
+                    </ul>
+                </div>
+            `,
+            'illusion-calm': `
+                <div class="course-content">
+                    <h2>Calm</h2>
+                    <p>Calm is an Illusion spell that pacifies hostile targets, causing them to cease aggression and become passive. It is a powerful tool for de-escalating dangerous situations and avoiding unnecessary conflict.</p>
+                    <h3>Instructors</h3>
+                    <div class="instructor-container">
+                        <img src="Gallery/drevis-neloren.png" alt="Drevis Neloren" class="instructor-image">
+                        <div>
+                            <li><b>Drevis Neloren</b>: Teaches the proper use of Calm to manipulate emotions without causing harm.</li>
+                            <p>Drevis Neloren is a Dunmer mage who is the Master of Illusion. He is a reclusive and introverted instructor, known for his unique understanding of the human mind and its vulnerabilities.</p>
+                        </div>
+                    </div>
+                    <div class="instructor-container">
+                        <img src="Gallery/colette-marence.jpg" alt="Colette Marence" class="instructor-image">
+                        <div>
+                            <li><b>Colette Marence</b>: The Master of Restoration, who sees the psychological benefits of this spell.</li>
+                            <p>Colette Marence is a Breton mage who is the Master of Restoration. She is a compassionate and dedicated instructor, often frustrated by the lack of respect for her school of magic.</p>
+                        </div>
+                    </div>
+                    <h3>Timetable</h3>
+                    <ul>
+                        <li><b>Novice Pacification</b>: Mon, Fri (1st hour) in the Hall of Attainment.</li>
+                        <li><b>Mass Pacification</b>: Wed, Sat (3rd hour) in the Hall of Attainment.</li>
+                    </ul>
+                </div>
+            `,
+            'illusion-fear': `
+                <div class="course-content">
+                    <h2>Fear</h2>
+                    <p>Fear spells cause a target to flee from the caster in terror. This Illusion magic is perfect for crowd control or for creating distance between you and a powerful opponent, allowing you to regroup or prepare another spell.</p>
+                    <h3>Instructors</h3>
+                    <div class="instructor-container">
+                        <img src="Gallery/drevis-neloren.png" alt="Drevis Neloren" class="instructor-image">
+                        <div>
+                            <li><b>Drevis Neloren</b>: Explains the psychological underpinnings of fear and how to exploit them with magic.</li>
+                            <p>Drevis Neloren is a Dunmer mage who is the Master of Illusion. He is a reclusive and introverted instructor, known for his unique understanding of the human mind and its vulnerabilities.</p>
+                        </div>
+                    </div>
+                    <div class="instructor-container">
+                        <img src="Gallery/brelyna-maryon.jpeg" alt="Brelyna Maryon" class="instructor-image">
+                        <div>
+                            <li><b>Brelyna Maryon</b>: Assists with practical demonstrations on controlling fear.</li>
+                            <p>Brelyna Maryon is a determined and skilled Dunmer student. She is a dedicated apprentice who assists in classes and is known for her mastery of Alteration spells.</p>
+                        </div>
+                    </div>
+                    <h3>Timetable</h3>
+                    <ul>
+                        <li><b>Basic Terror</b>: Tue, Fri (4th hour) in the Hall of Attainment.</li>
+                        <li><b>Advanced Panic</b>: Mon, Thu (2nd hour) in the Hall of Attainment.</li>
+                    </ul>
+                </div>
+            `,
+            'conjuration-bound': `
+                <div class="course-content">
+                    <h2>Bound Weapons</h2>
+                    <p>Bound weapons are ethereal swords, bows, and axes summoned from the planes of Oblivion. This Conjuration magic allows a mage to wield a powerful, weightless weapon at a moment's notice, perfect for close-quarters combat.</p>
+                    <h3>Instructors</h3>
+                    <div class="instructor-container">
+                        <img src="Gallery/phinis-gestor.jpg" alt="Phinis Gestor" class="instructor-image">
+                        <div>
+                            <li><b>Phinis Gestor</b>: Master of Conjuration, he teaches the rituals and incantations required to summon weapons.</li>
+                            <p>Phinis Gestor is the Altmer Master of Conjuration. He is a pragmatic and knowledgeable instructor who focuses on the practical application of summoning spells.</p>
+                        </div>
+                    </div>
+                    <div class="instructor-container">
+                        <img src="Gallery/tolfdir.jpg" alt="Tolfdir" class="instructor-image">
+                        <div>
+                            <li><b>Tolfdir</b>: Provides insight into the physical and magical properties of bound weapons.</li>
+                            <p>Tolfdir is an elderly Nord mage who is the Master of Alteration. Despite his age, he is a gifted teacher and a mentor to new students, focusing on the safety and theory of magic.</p>
+                        </div>
+                    </div>
+                    <h3>Timetable</h3>
+                    <ul>
+                        <li><b>Novice Summoning</b>: Mon, Thu (1st hour) in the Hall of Countenance.</li>
+                        <li><b>Expert Conjuration</b>: Tue, Fri (3rd hour) in the Hall of Countenance.</li>
+                    </ul>
+                </div>
+            `,
+            'conjuration-soultrap': `
+                <div class="course-content">
+                    <h2>Soul Trapping</h2>
+                    <p>Soul Trap is a grim but essential Conjuration spell that captures the soul of a slain creature or person within a soul gem. These souls are a vital resource for enchanting items, making this skill a cornerstone of the College's economy and research.</p>
+                    <h3>Instructors</h3>
+                    <div class="instructor-container">
+                        <img src="Gallery/phinis-gestor.jpg" alt="Phinis Gestor" class="instructor-image">
+                        <div>
+                            <li><b>Phinis Gestor</b>: Master of Conjuration, he teaches the precise incantations for capturing souls.</li>
+                            <p>Phinis Gestor is the Altmer Master of Conjuration. He is a pragmatic and knowledgeable instructor who focuses on the practical application of summoning spells.</p>
+                        </div>
+                    </div>
+                    <div class="instructor-container">
+                        <img src="Gallery/sergius-turrianus.jpeg" alt="Sergius Turrianus" class="instructor-image">
+                        <div>
+                            <li><b>Sergius Turrianus</b>: The college's enchanter, who explains how trapped souls are used in the enchanting process.</li>
+                            <p>Sergius Turrianus is the College's master enchanter, known for his expertise in applying magical properties to equipment and weapons. He is a member of the Imperial Legion and provides enchanting services to the College.</p>
+                        </div>
+                    </div>
+                    <h3>Timetable</h3>
+                    <ul>
+                        <li><b>Intro to Soul Trapping</b>: Wed, Fri (2nd hour) in the Hall of Countenance.</li>
+                        <li><b>Advanced Soul Gem Usage</b>: Mon, Thu (4th hour) in the Hall of Countenance.</li>
+                    </ul>
+                </div>
+            `,
+            'conjuration-atronachs': `
+                <div class="course-content">
+                    <h2>Atronach Summoning</h2>
+                    <p>Atronach Summoning is a powerful discipline of Conjuration, allowing a mage to call upon elemental daedra from Oblivion to fight on their behalf. This is a complex art, requiring a strong will and an understanding of the planes of existence.</p>
+                    <h3>Instructors</h3>
+                    <div class="instructor-container">
+                        <img src="Gallery/phinis-gestor.jpg" alt="Phinis Gestor" class="instructor-image">
+                        <div>
+                            <li><b>Phinis Gestor</b>: The foremost expert on summoning and controlling atronachs.</li>
+                            <p>Phinis Gestor is the Altmer Master of Conjuration. He is a pragmatic and knowledgeable instructor who focuses on the practical application of summoning spells.</p>
+                        </div>
+                    </div>
+                    <div class="instructor-container">
+                        <img src="Gallery/urza.png" alt="Urza" class="instructor-image">
+                        <div>
+                            <li><b>Urza</b>: A visiting scholar specializing in elemental daedra.</li>
+                            <p>Urza is a mysterious visiting scholar from the Imperial City. She is an expert on elemental daedra and teaches advanced courses on summoning and controlling them.</p>
+                        </div>
+                    </div>
+                    <h3>Timetable</h3>
+                    <ul>
+                        <li><b>Flame Atronach</b>: Tue, Sat (1st hour) in the Hall of Countenance.</li>
+                        <li><b>Frost and Storm Atronachs</b>: Wed, Fri (3rd hour) in the Hall of Countenance.</li>
+                    </ul>
+                </div>
+            `,
+            'conjuration-undead': `
+                <div class="course-content">
+                    <h2>Undead Reanimation</h2>
+                    <p>The dark art of reanimation allows a mage to raise the dead to fight on their behalf. While often shunned, this Conjuration magic is a powerful tool for controlling the battlefield and creating expendable allies.</p>
+                    <h3>Instructors</h3>
+                    <div class="instructor-container">
+                        <img src="Gallery/phinis-gestor.jpg" alt="Phinis Gestor" class="instructor-image">
+                        <div>
+                            <li><b>Phinis Gestor</b>: Teaches the incantations and rituals for raising the dead.</li>
+                            <p>Phinis Gestor is the Altmer Master of Conjuration. He is a pragmatic and knowledgeable instructor who focuses on the practical application of summoning spells.</p>
+                        </div>
+                    </div>
+                    <div class="instructor-container">
+                        <img src="Gallery/sergius-turrianus.jpeg" alt="Sergius Turrianus" class="instructor-image">
+                        <div>
+                            <li><b>Sergius Turrianus</b>: The college's enchanter, who explains the magical properties of reanimated corpses.</li>
+                            <p>Sergius Turrianus is the College's master enchanter, known for his expertise in applying magical properties to equipment and weapons. He is a member of the Imperial Legion and provides enchanting services to the College.</p>
+                        </div>
+                    </div>
+                    <h3>Timetable</h3>
+                    <ul>
+                        <li><b>Reanimate Corpse</b>: Mon, Thu (2nd hour) in the Hall of Countenance.</li>
+                        <li><b>Mass Reanimation</b>: Wed, Sat (4th hour) in the Hall of Countenance.</li>
+                    </ul>
+                </div>
+            `,
+            'restoration-healing': `
+                <div class="course-content">
+                    <h2>Healing Spells</h2>
+                    <p>Healing spells are a vital part of the Restoration school, allowing a mage to mend wounds and restore health. This magic is a cornerstone of survival for any adventurer and a necessity for a group's well-being.</p>
+                    <h3>Instructors</h3>
+                    <div class="instructor-container">
+                        <img src="Gallery/colette-marence.jpg" alt="Colette Marence" class="instructor-image">
+                        <div>
+                            <li><b>Colette Marence</b>: The Master of Restoration, she teaches the theory and practice of healing.</li>
+                            <p>Colette Marence is a Breton mage who is the Master of Restoration. She is a compassionate and dedicated instructor, often frustrated by the lack of respect for her school of magic.</p>
+                        </div>
+                    </div>
+                    <div class="instructor-container">
+                        <img src="Gallery/onmund.jpg" alt="Onmund" class="instructor-image">
+                        <div>
+                            <li><b>Onmund</b>: A student who assists with healing demonstrations in the courtyard.</li>
+                            <p>Onmund is a young Nord mage who is a student at the College. He is a serious and studious apprentice, often assisting instructors with their lessons and experiments.</p>
+                        </div>
+                    </div>
+                    <h3>Timetable</h3>
+                    <ul>
+                        <li><b>Novice Healing</b>: Mon, Tue, Wed (1st hour) in the Hall of the Elements.</li>
+                        <li><b>Healing Hands & Close Wounds</b>: Thu, Fri (2nd hour) in the Hall of the Elements.</li>
+                    </ul>
+                </div>
+            `,
+            'restoration-wards': `
+                <div class="course-content">
+                    <h2>Wards</h2>
+                    <p>Wards are a defensive Restoration spell that conjures a magical shield to block incoming physical and magical attacks. This skill is paramount for any mage who wishes to survive in a hostile world without relying on mundane armor.</p>
+                    <h3>Instructors</h3>
+                    <div class="instructor-container">
+                        <img src="Gallery/colette-marence.jpg" alt="Colette Marence" class="instructor-image">
+                        <div>
+                            <li><b>Colette Marence</b>: Teaches the precise incantations for ward spells and their various strengths.</li>
+                            <p>Colette Marence is a Breton mage who is the Master of Restoration. She is a compassionate and dedicated instructor, often frustrated by the lack of respect for her school of magic.</p>
+                        </div>
+                    </div>
+                    <div class="instructor-container">
+                        <img src="Gallery/tolfdir.jpg" alt="Tolfdir" class="instructor-image">
+                        <div>
+                            <li><b>Tolfdir</b>: The Master of Alteration, who provides insights on how wards interact with other magical protections.</li>
+                            <p>Tolfdir is an elderly Nord mage who is the Master of Alteration. Despite his age, he is a gifted teacher and a mentor to new students, focusing on the safety and theory of magic.</p>
+                        </div>
+                    </div>
+                    <h3>Timetable</h3>
+                    <ul>
+                        <li><b>Lesser Ward</b>: Mon, Wed (3rd hour) in the Hall of the Elements.</li>
+                        <li><b>Steadfast & Greater Ward</b>: Tue, Thu (4th hour) in the Hall of the Elements.</li>
+                    </ul>
+                </div>
+            `
+        };
+
+        // --- Core JavaScript Logic ---
+        const mainContent = document.getElementById('main-content');
+        const snowContainer = document.querySelector('.snow-container');
+        const imageModal = document.getElementById('image-modal');
+        const modalImage = document.getElementById('modal-image');
+
+        // Function to dynamically render page content
+        function showPage(pageId) {
+            const pageContent = pages[pageId] || pages['home'];
+            mainContent.innerHTML = pageContent;
+        }
+
+        // Handle the Admission form submission
+        function handleAdmission(event) {
+            event.preventDefault();
+            // In a real application, this is where you would process the form data.
+            // For this example, we will just show a confirmation message.
+            const name = document.getElementById('name').value;
+            const message = `Application submitted, ${name}. Your application has been sent to the Arch-Mage for review. You may wait for a few moments, or centuries. Your choice.`;
+            showMessage(message);
+            return false;
+        }
+
+        // Show a temporary message box
+        function showMessage(message) {
+            const messageBox = document.createElement('div');
+            messageBox.className = 'message-box';
+            messageBox.textContent = message;
+            document.body.appendChild(messageBox);
+            setTimeout(() => {
+                messageBox.remove();
+            }, 5000);
+        }
+
+        // Open the modal with the clicked image
+        function openModal(imageSrc) {
+            modalImage.src = imageSrc;
+            imageModal.style.display = 'flex';
+        }
+
+        // Close the modal
+        function closeModal() {
+            imageModal.style.display = 'none';
+        }
+
+        // --- Snow Effect Initialization ---
+        // Creates snowflakes and adds them to the snow container
+        function createSnowflakes() {
+            const numSnowflakes = 100;
+            const size = 5;
+            for (let i = 0; i < numSnowflakes; i++) {
+                const snowflake = document.createElement('div');
+                snowflake.className = 'snowflake';
+                snowflake.style.width = `${Math.random() * size}px`;
+                snowflake.style.height = `${Math.random() * size}px`;
+                snowflake.style.left = `${Math.random() * 100}%`;
+                snowflake.style.animationDuration = `${Math.random() * 3 + 2}s`;
+                snowflake.style.animationDelay = `${Math.random() * 5}s`;
+                snowContainer.appendChild(snowflake);
+            }
+        }
+
+        // Initial page load and setup
+        window.onload = function() {
+            showPage('home');
+            createSnowflakes();
+        };
+    </script>
+</body>
+</html>
